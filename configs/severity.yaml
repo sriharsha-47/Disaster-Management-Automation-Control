@@ -1,0 +1,34 @@
+# STARTING VALUES. Calibrate against human-annotated scenes (see overview.md, section 6).
+weights:
+  human_impact: 0.35
+  infrastructure_damage: 0.25
+  affected_area: 0.20
+  hazard_level: 0.20
+
+reference_values:
+  people_reference_count: 10      # people in hazard zone that saturate H at 1.0
+  other_people_weight: 0.3        # weight for people outside the hazard zone
+  area_reference_fraction: 0.40   # hazard area fraction that saturates A at 1.0
+
+building_damage_weights:
+  none: 0.0
+  minor: 0.33
+  major: 0.66
+  destroyed: 1.0
+
+severity_thresholds:             # upper bound (exclusive) for each level
+  LOW: 25
+  MODERATE: 50
+  HIGH: 75
+  CRITICAL: 100
+
+priority:
+  max_escalation_steps: 2
+  escalate_if:
+    - people_in_hazard_zone
+    - worsening_trend
+    - access_routes_blocked
+    - sensitive_site_affected
+  deescalate_if_all:
+    - no_people_detected
+    - improving_trend

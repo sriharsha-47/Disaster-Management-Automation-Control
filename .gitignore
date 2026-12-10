@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data and models (large files are never committed)
+data/*/*
+!data/*/.gitkeep
+models/*
+!models/.gitkeep
+runs/
+mlruns/
+wandb/
+
+# Outputs
+outputs/
+reports_out/
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/

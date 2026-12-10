@@ -1,0 +1,24 @@
+# Unified label set. Map every dataset's classes into these (TODO: add per-dataset mapping files).
+detection:
+  - person
+  - vehicle
+  - emergency_vehicle
+  - building
+  - bridge
+segmentation:
+  - background
+  - flood_water
+  - road
+  - building
+  - fire
+  - smoke
+  - debris
+building_damage_levels:
+  - none
+  - minor
+  - major
+  - destroyed
+disaster_types:
+  - flood
+  - fire
+  - other

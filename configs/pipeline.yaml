@@ -1,0 +1,14 @@
+# Runtime settings (draft)
+preprocessing:
+  image_size: 640
+  video_frame_rate_fps: 1
+  duplicate_frame_threshold: 0.95
+  min_quality_score: 0.4       # below this, the report is flagged for careful review
+
+perception:
+  detection_confidence: 0.35
+  min_track_length_frames: 5
+
+workflow:
+  auto_send: false             # nothing is sent without human approval
+  critical_review_reminder_minutes: 15

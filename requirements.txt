@@ -1,0 +1,27 @@
+# Starter dependencies. Pin exact versions once the stack is confirmed.
+numpy
+pandas
+opencv-python
+pillow
+pyyaml
+pydantic
+
+# Deep learning
+torch
+torchvision
+ultralytics
+segmentation-models-pytorch
+
+# Agent and retrieval
+langgraph
+faiss-cpu
+sentence-transformers
+
+# Backend and UI
+fastapi
+uvicorn
+streamlit
+
+# Experiment tracking and testing
+mlflow
+pytest

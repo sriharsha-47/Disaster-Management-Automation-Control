@@ -4,6 +4,8 @@
 
 > **SEE → UNDERSTAND → ASSESS → REPORT → VERIFY → COMMUNICATE**
 
+This is a **solo-built learning project**: one lead developer builds the system step by step, in the open, while the rest of the club follows along, asks questions and helps in small ways (see [Team and roles](#9-team-and-roles)).
+
 This document is the technical map of the project. It holds the pipeline diagrams, stage contracts, assessment logic, repository structure and timeline. Keep it updated as the design evolves.
 
 **Contents**
@@ -15,10 +17,11 @@ This document is the technical map of the project. It holds the pipeline diagram
 6. [Severity and priority logic](#6-severity-and-priority-logic)
 7. [Report verification lifecycle](#7-report-verification-lifecycle)
 8. [Division of responsibilities](#8-division-of-responsibilities)
-9. [Project structure](#9-project-structure)
-10. [Timeline](#10-timeline)
-11. [Conventions](#11-conventions)
-12. [Open decisions](#12-open-decisions)
+9. [Team and roles](#9-team-and-roles)
+10. [Project structure](#10-project-structure)
+11. [Timeline](#11-timeline)
+12. [Conventions](#12-conventions)
+13. [Open decisions](#13-open-decisions)
 
 ---
 
@@ -218,7 +221,34 @@ Every state change is written to an **audit log** (who, when, what changed). Cor
 
 ---
 
-## 9. Project structure
+## 9. Team and roles
+
+DMAC is built by **one lead developer**. The other club members are still learning the underlying modules, so they are **mini helpers**: they learn by following the work and take part through small, optional roles. **The project never depends on a helper finishing something.**
+
+### Lead developer
+
+Owns the design, all code, models, experiments, documentation and the final demo. Works in the open (issue → branch → pull request → merge) and writes a short devlog entry after every step.
+
+### Mini helpers
+
+| Helper role | What a helper does | Learning focus |
+|---|---|---|
+| Follow and ask | Reads the devlog and demo notebooks, asks questions through issues labelled `question` | Understanding how a real ML project is built end to end |
+| Docs readers | Proofreads the README, overview and devlog, and points out anything unclear | Technical communication |
+| Scenario idea providers | Suggests realistic disaster scenarios and tricky edge cases in plain text (the lead turns them into tests) | Thinking about real-world conditions and failure cases |
+| Demo testers | Runs the demo notebooks and, later, the dashboard, and reports what was confusing or broke | Hands-on use, testing mindset |
+
+Helper names are listed in the [README](README.md#team-and-roles) next to their role so everyone can see who took part and how.
+
+### How the lead shares the work
+
+- Every step ends with a devlog entry (`docs/devlog.md`) and, where useful, a demo notebook in `notebooks/`.
+- A short walkthrough is held regularly to show what was added.
+- Helpers never push to `main`. They use issues and comments, and the lead merges.
+
+---
+
+## 10. Project structure
 
 ```text
 disaster-management-automation-control/
@@ -260,51 +290,57 @@ disaster-management-automation-control/
 │   ├── unit/                    # per-module tests
 │   └── scenarios/               # hand-built end-to-end scenarios
 │
-└── docs/                        # schema docs, dataset notes, evaluation results
+└── docs/                        # devlog, schema docs, dataset notes, evaluation results
+    └── devlog.md                # one short entry per build step
 ```
 
-**Workstream ownership**
+**Build order by area** (the lead developer owns all of it)
 
-| Workstream | Main folders |
-|---|---|
-| WS1 Data and preprocessing | `data/`, `ingestion/`, `preprocessing/`, `configs/classes.yaml` |
-| WS2 Perception models | `perception/`, `models/`, `scripts/`, `notebooks/` |
-| WS3 Structured layer and assessment | `events/`, `assessment/`, `configs/severity.yaml` |
-| WS4 Agent and reporting | `agent/`, `reporting/`, `knowledge_base/` |
-| WS5 Platform and delivery | `api/`, `dashboard/`, `tests/`, `docs/` |
+| Area | Main folders | Built in |
+|---|---|---|
+| Foundation and docs | `README.md`, `overview.md`, `docs/`, `configs/` | Week 1 |
+| Schema and assessment engine | `events/`, `assessment/`, `configs/severity.yaml` | Weeks 2–3 |
+| Thin end-to-end version (stubbed perception) | `scripts/`, `notebooks/`, `reporting/` | Week 4 |
+| Data and perception models | `data/`, `ingestion/`, `preprocessing/`, `perception/`, `models/` | Weeks 5–8 |
+| Agent, knowledge base and reports | `agent/`, `knowledge_base/`, `reporting/` | Weeks 6–9 |
+| Dashboard, notifications and delivery | `api/`, `dashboard/`, `tests/` | Weeks 9–10 |
 
 ---
 
-## 10. Timeline
+## 11. Timeline
 
-Dates are placeholders starting 14 December 2026. Shift them to match your calendar.
+Dates are placeholders starting 14 December 2026. Shift them to match your calendar. The plan builds a **thin end-to-end version early** (with fake detections) so the club can see the whole workflow, then replaces each stub with a real model.
 
 ```mermaid
 gantt
-    title DMAC 12-week plan
+    title DMAC 12-week solo plan
     dateFormat YYYY-MM-DD
     axisFormat %d %b
     section Foundation
-    Scope, schema freeze, repo, roles     :f1, 2026-12-14, 7d
-    section Data and models
-    Data pipeline and baseline detector   :d1, 2026-12-21, 14d
-    Segmentation and damage models        :d2, 2026-12-28, 21d
-    section Assessment and agent
-    Severity and priority engine          :a1, 2027-01-04, 21d
-    Agent, tools, knowledge base, reports :a2, 2027-01-11, 21d
+    Scope, docs, repo, devlog                  :f1, 2026-12-14, 7d
+    section Assessment
+    Event schema and severity engine           :s1, 2026-12-21, 14d
+    section Thin slice
+    End-to-end with stubbed perception         :t1, 2027-01-04, 7d
+    Demo 1 - whole pipeline visible            :milestone, m0, 2027-01-11, 0d
+    section Models
+    Data pipeline and baseline detector        :d1, 2027-01-11, 14d
+    Flood segmentation and damage              :d2, 2027-01-18, 14d
+    section Agent
+    Agent, tools, knowledge base, reports      :a1, 2027-01-18, 21d
+    MVP gate - real image pipeline             :milestone, m1, 2027-02-08, 0d
     section Delivery
-    MVP gate (image pipeline end to end)  :milestone, m1, 2027-02-01, 0d
-    Review dashboard and notifications    :h1, 2027-02-01, 14d
-    Video, tracking and trend             :v1, 2027-02-08, 14d
-    Evaluation and calibration            :e1, 2027-02-15, 14d
-    Documentation, demo, final delivery   :z1, 2027-03-01, 7d
+    Review dashboard and notifications         :h1, 2027-02-08, 10d
+    Evaluation and calibration                 :e1, 2027-02-15, 14d
+    Video and tracking (stretch goal)          :v1, 2027-02-15, 14d
+    Documentation, demo, final delivery        :z1, 2027-03-01, 7d
 ```
 
-If the schedule slips, drop stretch goals first, then the second hazard. **Never drop evaluation or the human verification step.**
+If the schedule slips, drop stretch goals first (video, second hazard). **Never drop evaluation or the human verification step.** Because there is a single developer, keep the MVP to **flood analysis from images**.
 
 ---
 
-## 11. Conventions
+## 12. Conventions
 
 - **Schema first.** `src/dmac/events/schema.py` is the shared contract. Change it only through a reviewed pull request.
 - **Config over constants.** Weights, thresholds and paths live in `configs/`, not in code.
@@ -312,16 +348,18 @@ If the schedule slips, drop stretch goals first, then the second hazard. **Never
 - **Reproducibility.** Fixed random seeds, tracked experiments (MLflow or W&B), and scripts in `scripts/` that regenerate every reported number.
 - **Splits by scene.** Never split train and test randomly by image, to avoid leakage.
 - **Testing.** Unit tests per module and a growing scenario suite in `tests/scenarios/`.
+- **Learn in the open.** Small pull requests, readable code with short comments that explain *why*, a devlog entry per step, and a demo notebook per module.
 
 ---
 
-## 12. Open decisions
+## 13. Open decisions
 
 - [ ] MVP disaster type (flood recommended) and second hazard
-- [ ] Team size and workstream owners
 - [ ] Compute available (local GPU, Kaggle, Colab)
 - [ ] LLM choice (hosted API or local open model)
 - [ ] MVP notification channel (email or webhook)
 - [ ] Knowledge-base sources
-- [ ] Annotators for the severity calibration set
+- [ ] Who checks a sample of the severity labels (mentor or senior)
+- [ ] Mini helper names and roles for the README
+- [ ] Where helpers ask questions (GitHub issues or Discussions)
 - [ ] License

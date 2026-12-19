@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "event_id": "scn02-moderate-flood",
+  "source": {
+    "source_type": "image",
+    "file_ref": "samples/scn02_residential_flooding.jpg",
+    "captured_at": "2026-11-04T08:40:00+05:30",
+    "gps": { "latitude": 20.6, "longitude": 78.97 },
+    "altitude_m": 60.0
+  },
+  "input_quality": { "score": 0.84, "issues": [] },
+  "disaster_type": { "label": "flood", "confidence": 0.92 },
+  "people": { "total": 5, "in_hazard_zone": 1, "avg_confidence": 0.8 },
+  "vehicles": { "total": 4, "submerged_or_damaged": 1, "emergency_vehicles": 0 },
+  "buildings": { "total": 20, "damage": { "none": 14, "minor": 4, "major": 2, "destroyed": 0 } },
+  "roads_bridges": { "blocked_fraction": 0.25, "bridges_affected": 0 },
+  "hazards": {
+    "flood_area_fraction": 0.22,
+    "fire_present": false,
+    "smoke_present": false,
+    "debris_present": false,
+    "structural_damage_present": false
+  },
+  "trend": null,
+  "evidence": [
+    { "image_path": "samples/scn02_residential_flooding.jpg", "annotated_path": "outputs/scn02_annotated.jpg" }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "event_id": "scn04-critical-flood-fire",
+  "source": {
+    "source_type": "drone_video",
+    "file_ref": "samples/scn04_flood_with_fire.mp4",
+    "captured_at": "2026-11-06T19:30:00+05:30",
+    "gps": { "latitude": 20.58, "longitude": 78.95 },
+    "altitude_m": 100.0
+  },
+  "input_quality": { "score": 0.7, "issues": ["smoke"] },
+  "disaster_type": { "label": "flood", "confidence": 0.89 },
+  "people": { "total": 30, "in_hazard_zone": 22, "avg_confidence": 0.69 },
+  "vehicles": { "total": 15, "submerged_or_damaged": 9, "emergency_vehicles": 2 },
+  "buildings": { "total": 45, "damage": { "none": 15, "minor": 10, "major": 12, "destroyed": 8 } },
+  "roads_bridges": { "blocked_fraction": 0.8, "bridges_affected": 2 },
+  "hazards": {
+    "flood_area_fraction": 0.62,
+    "fire_present": true,
+    "smoke_present": true,
+    "debris_present": true,
+    "structural_damage_present": true
+  },
+  "trend": { "direction": "worsening", "hazard_area_change_per_min": 0.07 },
+  "evidence": [
+    { "image_path": "frames/scn04_f0200.jpg", "annotated_path": "outputs/scn04_f0200_annotated.jpg", "frame_index": 200 }
+  ]
+}

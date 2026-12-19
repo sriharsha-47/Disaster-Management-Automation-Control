@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "event_id": "scn01-mild-flood",
+  "source": {
+    "source_type": "image",
+    "file_ref": "samples/scn01_street_light_waterlogging.jpg",
+    "captured_at": "2026-11-03T10:15:00+05:30",
+    "gps": { "latitude": 20.59, "longitude": 78.96 },
+    "altitude_m": null
+  },
+  "input_quality": { "score": 0.91, "issues": [] },
+  "disaster_type": { "label": "flood", "confidence": 0.94 },
+  "people": { "total": 2, "in_hazard_zone": 0, "avg_confidence": 0.88 },
+  "vehicles": { "total": 1, "submerged_or_damaged": 0, "emergency_vehicles": 0 },
+  "buildings": { "total": 12, "damage": { "none": 12, "minor": 0, "major": 0, "destroyed": 0 } },
+  "roads_bridges": { "blocked_fraction": 0.05, "bridges_affected": 0 },
+  "hazards": {
+    "flood_area_fraction": 0.05,
+    "fire_present": false,
+    "smoke_present": false,
+    "debris_present": false,
+    "structural_damage_present": false
+  },
+  "trend": null,
+  "evidence": [
+    { "image_path": "samples/scn01_street_light_waterlogging.jpg", "annotated_path": "outputs/scn01_annotated.jpg" }
+  ]
+}

@@ -1,0 +1,481 @@
+{
+  "$defs": {
+    "BuildingDamageCounts": {
+      "additionalProperties": false,
+      "description": "Number of buildings at each damage level (same four levels as the xBD dataset).",
+      "properties": {
+        "none": {
+          "default": 0,
+          "minimum": 0,
+          "title": "None",
+          "type": "integer"
+        },
+        "minor": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Minor",
+          "type": "integer"
+        },
+        "major": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Major",
+          "type": "integer"
+        },
+        "destroyed": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Destroyed",
+          "type": "integer"
+        }
+      },
+      "title": "BuildingDamageCounts",
+      "type": "object"
+    },
+    "Buildings": {
+      "additionalProperties": false,
+      "properties": {
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "damage": {
+          "$ref": "#/$defs/BuildingDamageCounts"
+        }
+      },
+      "required": [
+        "total"
+      ],
+      "title": "Buildings",
+      "type": "object"
+    },
+    "DisasterType": {
+      "enum": [
+        "flood",
+        "fire",
+        "other"
+      ],
+      "title": "DisasterType",
+      "type": "string"
+    },
+    "DisasterTypeInfo": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/DisasterType"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        }
+      },
+      "required": [
+        "label",
+        "confidence"
+      ],
+      "title": "DisasterTypeInfo",
+      "type": "object"
+    },
+    "EvidenceItem": {
+      "additionalProperties": false,
+      "description": "A picture (or video frame) a human reviewer can look at to check the detections.",
+      "properties": {
+        "image_path": {
+          "title": "Image Path",
+          "type": "string"
+        },
+        "annotated_path": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Annotated Path"
+        },
+        "frame_index": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frame Index"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "image_path"
+      ],
+      "title": "EvidenceItem",
+      "type": "object"
+    },
+    "GPS": {
+      "additionalProperties": false,
+      "properties": {
+        "latitude": {
+          "maximum": 90,
+          "minimum": -90,
+          "title": "Latitude",
+          "type": "number"
+        },
+        "longitude": {
+          "maximum": 180,
+          "minimum": -180,
+          "title": "Longitude",
+          "type": "number"
+        }
+      },
+      "required": [
+        "latitude",
+        "longitude"
+      ],
+      "title": "GPS",
+      "type": "object"
+    },
+    "Hazards": {
+      "additionalProperties": false,
+      "properties": {
+        "flood_area_fraction": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Flood Area Fraction",
+          "type": "number"
+        },
+        "fire_present": {
+          "default": false,
+          "title": "Fire Present",
+          "type": "boolean"
+        },
+        "smoke_present": {
+          "default": false,
+          "title": "Smoke Present",
+          "type": "boolean"
+        },
+        "debris_present": {
+          "default": false,
+          "title": "Debris Present",
+          "type": "boolean"
+        },
+        "structural_damage_present": {
+          "default": false,
+          "title": "Structural Damage Present",
+          "type": "boolean"
+        }
+      },
+      "title": "Hazards",
+      "type": "object"
+    },
+    "InputQuality": {
+      "additionalProperties": false,
+      "description": "How trustworthy is the input? A low score leads to extra human review.",
+      "properties": {
+        "score": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Score",
+          "type": "number"
+        },
+        "issues": {
+          "items": {
+            "$ref": "#/$defs/QualityIssue"
+          },
+          "title": "Issues",
+          "type": "array"
+        }
+      },
+      "required": [
+        "score"
+      ],
+      "title": "InputQuality",
+      "type": "object"
+    },
+    "People": {
+      "additionalProperties": false,
+      "properties": {
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "in_hazard_zone": {
+          "default": 0,
+          "minimum": 0,
+          "title": "In Hazard Zone",
+          "type": "integer"
+        },
+        "avg_confidence": {
+          "anyOf": [
+            {
+              "maximum": 1.0,
+              "minimum": 0.0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Avg Confidence"
+        }
+      },
+      "required": [
+        "total"
+      ],
+      "title": "People",
+      "type": "object"
+    },
+    "QualityIssue": {
+      "enum": [
+        "low_light",
+        "blur",
+        "smoke",
+        "rain",
+        "occlusion"
+      ],
+      "title": "QualityIssue",
+      "type": "string"
+    },
+    "RoadsAndBridges": {
+      "additionalProperties": false,
+      "properties": {
+        "blocked_fraction": {
+          "default": 0.0,
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Blocked Fraction",
+          "type": "number"
+        },
+        "bridges_affected": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Bridges Affected",
+          "type": "integer"
+        }
+      },
+      "title": "RoadsAndBridges",
+      "type": "object"
+    },
+    "Source": {
+      "additionalProperties": false,
+      "description": "Where the data came from.",
+      "properties": {
+        "source_type": {
+          "$ref": "#/$defs/SourceType"
+        },
+        "file_ref": {
+          "description": "Path or ID of the original image/video",
+          "minLength": 1,
+          "title": "File Ref",
+          "type": "string"
+        },
+        "captured_at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Captured At"
+        },
+        "gps": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/GPS"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "altitude_m": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Drone altitude, if known",
+          "title": "Altitude M"
+        }
+      },
+      "required": [
+        "source_type",
+        "file_ref"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "SourceType": {
+      "enum": [
+        "image",
+        "drone_video",
+        "cctv_video",
+        "other"
+      ],
+      "title": "SourceType",
+      "type": "string"
+    },
+    "Trend": {
+      "additionalProperties": false,
+      "description": "Only for video: is the situation getting better or worse over time?",
+      "properties": {
+        "direction": {
+          "$ref": "#/$defs/TrendDirection"
+        },
+        "hazard_area_change_per_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Hazard Area Change Per Min"
+        }
+      },
+      "required": [
+        "direction"
+      ],
+      "title": "Trend",
+      "type": "object"
+    },
+    "TrendDirection": {
+      "enum": [
+        "improving",
+        "stable",
+        "worsening",
+        "unknown"
+      ],
+      "title": "TrendDirection",
+      "type": "string"
+    },
+    "Vehicles": {
+      "additionalProperties": false,
+      "properties": {
+        "total": {
+          "minimum": 0,
+          "title": "Total",
+          "type": "integer"
+        },
+        "submerged_or_damaged": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Submerged Or Damaged",
+          "type": "integer"
+        },
+        "emergency_vehicles": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Emergency Vehicles",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "total"
+      ],
+      "title": "Vehicles",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "One analysed asset (image or video clip) turned into structured facts.",
+  "properties": {
+    "schema_version": {
+      "default": "0.1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "event_id": {
+      "minLength": 1,
+      "title": "Event Id",
+      "type": "string"
+    },
+    "source": {
+      "$ref": "#/$defs/Source"
+    },
+    "input_quality": {
+      "$ref": "#/$defs/InputQuality"
+    },
+    "disaster_type": {
+      "$ref": "#/$defs/DisasterTypeInfo"
+    },
+    "people": {
+      "$ref": "#/$defs/People"
+    },
+    "vehicles": {
+      "$ref": "#/$defs/Vehicles"
+    },
+    "buildings": {
+      "$ref": "#/$defs/Buildings"
+    },
+    "roads_bridges": {
+      "$ref": "#/$defs/RoadsAndBridges"
+    },
+    "hazards": {
+      "$ref": "#/$defs/Hazards"
+    },
+    "trend": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Trend"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "evidence": {
+      "items": {
+        "$ref": "#/$defs/EvidenceItem"
+      },
+      "title": "Evidence",
+      "type": "array"
+    }
+  },
+  "required": [
+    "event_id",
+    "source",
+    "input_quality",
+    "disaster_type",
+    "people",
+    "vehicles",
+    "buildings"
+  ],
+  "title": "IncidentEvent",
+  "type": "object"
+}

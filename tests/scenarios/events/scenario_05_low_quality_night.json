@@ -1,0 +1,28 @@
+{
+  "schema_version": "0.1",
+  "event_id": "scn05-night-rain-low-quality",
+  "source": {
+    "source_type": "cctv_video",
+    "file_ref": "samples/scn05_cctv_night_rain.mp4",
+    "captured_at": "2026-11-07T02:10:00+05:30",
+    "gps": null,
+    "altitude_m": null
+  },
+  "input_quality": { "score": 0.25, "issues": ["low_light", "rain", "blur"] },
+  "disaster_type": { "label": "flood", "confidence": 0.55 },
+  "people": { "total": 3, "in_hazard_zone": 1, "avg_confidence": 0.38 },
+  "vehicles": { "total": 2, "submerged_or_damaged": 0, "emergency_vehicles": 0 },
+  "buildings": { "total": 8, "damage": { "none": 8, "minor": 0, "major": 0, "destroyed": 0 } },
+  "roads_bridges": { "blocked_fraction": 0.2, "bridges_affected": 0 },
+  "hazards": {
+    "flood_area_fraction": 0.15,
+    "fire_present": false,
+    "smoke_present": false,
+    "debris_present": false,
+    "structural_damage_present": false
+  },
+  "trend": { "direction": "unknown", "hazard_area_change_per_min": null },
+  "evidence": [
+    { "image_path": "frames/scn05_f0010.jpg", "note": "very dark, detections uncertain" }
+  ]
+}

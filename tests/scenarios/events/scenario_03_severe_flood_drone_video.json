@@ -1,0 +1,29 @@
+{
+  "schema_version": "0.1",
+  "event_id": "scn03-severe-flood-video",
+  "source": {
+    "source_type": "drone_video",
+    "file_ref": "samples/scn03_city_flood_drone.mp4",
+    "captured_at": "2026-11-05T14:05:00+05:30",
+    "gps": { "latitude": 20.61, "longitude": 78.99 },
+    "altitude_m": 80.0
+  },
+  "input_quality": { "score": 0.78, "issues": [] },
+  "disaster_type": { "label": "flood", "confidence": 0.96 },
+  "people": { "total": 12, "in_hazard_zone": 7, "avg_confidence": 0.74 },
+  "vehicles": { "total": 7, "submerged_or_damaged": 3, "emergency_vehicles": 0 },
+  "buildings": { "total": 30, "damage": { "none": 20, "minor": 6, "major": 3, "destroyed": 1 } },
+  "roads_bridges": { "blocked_fraction": 0.45, "bridges_affected": 0 },
+  "hazards": {
+    "flood_area_fraction": 0.38,
+    "fire_present": false,
+    "smoke_present": false,
+    "debris_present": true,
+    "structural_damage_present": true
+  },
+  "trend": { "direction": "worsening", "hazard_area_change_per_min": 0.04 },
+  "evidence": [
+    { "image_path": "frames/scn03_f0120.jpg", "annotated_path": "outputs/scn03_f0120_annotated.jpg", "frame_index": 120 },
+    { "image_path": "frames/scn03_f0480.jpg", "annotated_path": "outputs/scn03_f0480_annotated.jpg", "frame_index": 480, "note": "water level visibly higher than frame 120" }
+  ]
+}

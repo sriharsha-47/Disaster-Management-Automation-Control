@@ -4,6 +4,41 @@ A short entry after every build step: **what was built, why, and what went wrong
 
 ---
 
+## Entry 2 · The severity and priority engine
+
+**What:** Built `src/dmac/assessment/`: it reads an `IncidentEvent` and returns a score (0-100), a severity level, a priority level and a full explanation. Added 32 unit tests, a CLI (`scripts/assess_event.py`) and a demo notebook (`notebooks/02_severity_priority_engine.ipynb`). `configs/severity.yaml` was extended with the new settings.
+
+**Why:** The agent must never decide severity by itself. The engine is plain code: the same event always gives the same answer, and every number can be explained. The agent will call it as a tool.
+
+**How it works**
+1. Four components, each 0 to 1: **H** human impact, **I** infrastructure damage, **A** affected area, **Z** hazard level.
+2. Weighted score: `100 x (0.35 H + 0.25 I + 0.20 A + 0.20 Z)`, then mapped to LOW, MODERATE, HIGH or CRITICAL.
+3. **Safety overrides:** fire with people in the hazard zone, or 15 or more people in the zone, is at least HIGH whatever the score says.
+4. **Priority** starts at the severity level and moves up one step for each urgency trigger (people in the hazard zone, worsening trend, blocked access), at most two steps. It moves down one step only when nobody is detected and the situation is improving.
+5. **Review flags:** low input quality or low confidence marks the report for careful human review. The score itself is not changed.
+
+**Results on the five sample scenarios (matches what I predicted in Entry 1)**
+
+| Scenario | Score | Severity | Priority | Review |
+|---|---|---|---|---|
+| 01 mild flood | 11.1 | LOW | LOW | no |
+| 02 moderate flood | 29.2 | MODERATE | HIGH | no |
+| 03 severe flood, drone video | 69.7 | HIGH | CRITICAL | no |
+| 04 flood and fire | 91.4 | CRITICAL | CRITICAL | no |
+| 05 night, rain, blur | 21.1 | LOW | MODERATE | **yes** |
+
+**Design choices worth discussing**
+- Severity and priority are separate on purpose: scenario 02 is only MODERATE severity but HIGH priority because a person is in the flood zone.
+- Settings live in `configs/severity.yaml` and are validated on load, so tuning never needs a code change.
+- Known limits: fire coverage is not measured yet (so area **A** only counts flooding), and "sensitive site affected" needs location data. Both are planned for later schema versions.
+- All weights and thresholds are **starting values**. They will be calibrated against human-labelled scenes.
+
+**What I learned / what went wrong:** TODO
+
+**Next:** the agent tools and report generator, or the thin end-to-end version with stubbed perception.
+
+---
+
 ## Entry 1 · The Incident Event schema
 
 **What:** Wrote `src/dmac/events/schema.py`, the data contract between the vision models and everything after them. Added 5 hand-made sample events (`tests/scenarios/events/`), 19 unit tests, a demo notebook (`notebooks/01_incident_event_schema.ipynb`) and an exported JSON Schema (`docs/event_schema.json`).

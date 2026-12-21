@@ -181,6 +181,19 @@ SeverityScore = 100 × (0.35·H + 0.25·I + 0.20·A + 0.20·Z)
 | 50 – 74 | HIGH |
 | 75 – 100 | CRITICAL |
 
+**Component definitions** (each value is between 0 and 1)
+
+| Symbol | Component | How it is computed |
+|---|---|---|
+| **H** | Human impact | `(people in hazard zone + 0.3 × other people) / 10`, capped at 1 |
+| **I** | Infrastructure damage | `0.6 × building damage index + 0.4 × road part`. Building index weights the damage levels (none 0, minor 0.33, major 0.66, destroyed 1). Road part is the blocked fraction plus 0.1 per affected bridge, capped at 1. With no buildings detected, only the road part is used |
+| **A** | Affected area | `flooded fraction / 0.40`, capped at 1 |
+| **Z** | Hazard level | Points for what is present (flood 0.30, fire 0.50, smoke 0.15, debris 0.15, structural damage 0.25), capped at 1 |
+
+**Safety overrides** make some cases at least HIGH regardless of the score: fire present with people in the hazard zone, or 15 or more people in the hazard zone.
+
+**Review flags** (the score is *not* changed): input quality below 0.40, people-detection confidence below 0.50, or disaster-type confidence below 0.60.
+
 **Priority:** start from the severity level, move **up one level** for each urgency modifier (maximum two steps, capped at CRITICAL), and move **down one level** only when no people are detected and the trend is improving.
 
 Weights, reference values and thresholds live in [`configs/severity.yaml`](configs/severity.yaml). They are **starting values** to be calibrated against human-annotated scenes.

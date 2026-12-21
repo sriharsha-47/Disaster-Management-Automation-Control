@@ -1,4 +1,8 @@
-# STARTING VALUES. Calibrate against human-annotated scenes (see overview.md, section 6).
+# Severity and priority settings.
+# ALL numbers here are STARTING VALUES. They will be calibrated against human-labelled scenes.
+# The engine (src/dmac/assessment) reads this file, so tuning never needs a code change.
+
+# How much each component counts towards the 0-100 severity score. Must add up to 1.0.
 weights:
   human_impact: 0.35
   infrastructure_damage: 0.25
@@ -6,29 +10,57 @@ weights:
   hazard_level: 0.20
 
 reference_values:
-  people_reference_count: 10      # people in hazard zone that saturate H at 1.0
-  other_people_weight: 0.3        # weight for people outside the hazard zone
-  area_reference_fraction: 0.40   # hazard area fraction that saturates A at 1.0
+  people_reference_count: 10     # people in the hazard zone that push H to 1.0
+  other_people_weight: 0.3       # people outside the hazard zone count this much
+  area_reference_fraction: 0.40  # flooded share of the image that pushes A to 1.0
 
-building_damage_weights:
+# Infrastructure damage (I) = building part and road part. The two weights add up to 1.0.
+infrastructure:
+  building_weight: 0.6
+  road_weight: 0.4
+  bridge_bonus_each: 0.1         # added to the road part for every affected bridge (capped at 1.0)
+
+building_damage_weights:         # damage index of a building by level (xBD-style levels)
   none: 0.0
   minor: 0.33
   major: 0.66
   destroyed: 1.0
 
-severity_thresholds:             # upper bound (exclusive) for each level
+# Hazard level (Z) = sum of points for what is present, capped at 1.0.
+hazard_level:
+  flood_presence: 0.30
+  fire: 0.50
+  smoke: 0.15
+  debris: 0.15
+  structural_damage: 0.25
+
+# A score below the value is that level. A score of 100 is CRITICAL.
+severity_thresholds:
   LOW: 25
   MODERATE: 50
   HIGH: 75
   CRITICAL: 100
 
+# Safety floors: some situations are at least HIGH whatever the numbers say.
+overrides:
+  mass_exposure_people: 15       # this many people inside the hazard zone means at least HIGH
+  # Also built in: fire present AND at least one person in the hazard zone means at least HIGH.
+
+# Priority = severity level, moved up by urgency triggers (or down by calm conditions).
 priority:
   max_escalation_steps: 2
-  escalate_if:
+  access_blocked_threshold: 0.40 # blocked_fraction at or above this counts as "access routes blocked"
+  escalate_if:                   # each trigger that applies adds one step, up to the maximum
     - people_in_hazard_zone
     - worsening_trend
     - access_routes_blocked
-    - sensitive_site_affected
-  deescalate_if_all:
+    # sensitive_site_affected is planned for later: it needs location data (hospitals, schools).
+  deescalate_if_all:             # lowers priority by one step, only if nothing above applies
     - no_people_detected
     - improving_trend
+
+# When to flag a report for extra careful human review (the score itself is NOT changed).
+review:
+  min_input_quality: 0.40
+  min_people_confidence: 0.50
+  min_disaster_confidence: 0.60

@@ -97,9 +97,10 @@ def _decide_priority(event: IncidentEvent, severity: Level, cfg: SeverityConfig)
         if priority == severity:
             reasons = [f"already {severity.value}, the highest level. Urgency triggers: {why}"]
         else:
-            reasons = [f"raised {priority.rank - severity.rank} step(s) from {severity.value}: {why}"]
-        if priority != severity and steps < len(fired):
-            reasons.append(f"(at most {pcfg.max_escalation_steps} steps are allowed)")
+            reasons = [f"raised from {severity.value} to {priority.value}: {why}"]
+        # Only mention the limit when it is really what held the priority back.
+        if priority.rank - severity.rank == pcfg.max_escalation_steps and len(fired) > pcfg.max_escalation_steps:
+            reasons.append(f"(a priority is raised at most {pcfg.max_escalation_steps} steps)")
         return priority, reasons
 
     # Lower the priority only when nothing urgent applies AND every calm condition is true.

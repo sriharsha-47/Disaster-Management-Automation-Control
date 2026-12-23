@@ -4,6 +4,35 @@ A short entry after every build step: **what was built, why, and what went wrong
 
 ---
 
+## Entry 3 · The thin end-to-end pipeline (fake vision, real everything else)
+
+**What:** The whole pipeline now runs: raw predictions → `IncidentEvent` → severity and priority → situation report. New code:
+- `perception/types.py`: the format of raw model predictions (the other half of the contract).
+- `perception/stub.py`: **fake** vision models that produce realistic *messy* output (ghost detections, flickers, repeated detections of the same person).
+- `events/builder.py`: the structured event layer. It cleans the raw predictions into one validated event.
+- `reporting/report.py`: builds the report (Markdown and JSON) and a first consistency check, `verify_report`.
+- `pipeline.py`: runs everything in one call. `scripts/run_demo.py` runs it from the command line.
+- 46 new tests and a demo notebook (`notebooks/03_thin_end_to_end.ipynb`).
+
+**Why:** Build the skeleton first, then replace the stub with real models one at a time. Everyone can see the full system working now, and the interface between vision and reasoning is tested before any model exists.
+
+**The key idea:** raw detections are not facts. In the severe flood video the fake models produced **78 raw "person" detections, but there are only 12 people**. The builder fixes this with tracking, a confidence filter, a minimum number of frames, and a majority rule for the hazard zone (rules are written in `overview.md`).
+
+**Proof it works:** the five stub scenarios are built to match the five hand-made sample events. The pipeline reproduces the same counts and the same scores (11.1, 29.2, 69.7, 91.4, 21.1), so the cleaning is correct.
+
+**Placeholders to remember**
+- Hazard regions are simple rectangles. A real segmentation mask will replace them.
+- "Recommended response" is **placeholder** text, clearly labelled in the report. The knowledge base replaces it.
+- The report is built from a template. The agent and LLM come later, and `verify_report` is the guardrail that will check they do not change any number.
+
+**Small fix:** the priority explanation now reads "raised from HIGH to CRITICAL" instead of counting steps, which was confusing when the top level was reached.
+
+**What I learned / what went wrong:** TODO
+
+**Next:** the agent that calls these pieces as tools, then the human review step. After that, real data and the first real detector.
+
+---
+
 ## Entry 2 · The severity and priority engine
 
 **What:** Built `src/dmac/assessment/`: it reads an `IncidentEvent` and returns a score (0-100), a severity level, a priority level and a full explanation. Added 32 unit tests, a CLI (`scripts/assess_event.py`) and a demo notebook (`notebooks/02_severity_priority_engine.ipynb`). `configs/severity.yaml` was extended with the new settings.

@@ -67,6 +67,15 @@ Each stage has a fixed input and output so teams can build and test in parallel.
 
 **Incident Event field groups:** source and metadata · input quality · disaster type · people · vehicles · buildings (by damage level) · roads and bridges · hazards · trend (video) · evidence references.
 
+**Counting policy** (implemented in `src/dmac/events/builder.py`)
+
+- A **track** is one object followed across video frames. In a single image, each detection is its own track.
+- A track counts only if its average confidence is high enough **and** it appears in enough frames (settings in `configs/pipeline.yaml`). This removes weak detections and one-frame flickers.
+- A track is **in the hazard zone** if it was inside a hazard region in more than half of its frames.
+- Buildings use the **worst damage level** seen on that building.
+- Flood coverage is the **median** over frames, so one odd frame cannot swing the result.
+- The **trend** is the least-squares slope of flood coverage over time, per minute (worsening above +0.01, improving below −0.01).
+
 ---
 
 ## 3. Agent workflow
